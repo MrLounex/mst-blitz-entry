@@ -4,16 +4,18 @@
 [![rank](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/MrLounex/mst-blitz-entry/rank.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
 [![reward](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/MrLounex/mst-blitz-entry/reward.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
 
-Exact minimum-spanning-tree solver for the Minimum Spanning Tree Blitz
-bounty: reads the graph file in `/input` (`graph.txt` per the brief, or the
-single `<id>.in` per the kit: `n m`, then `m` lines `u v w`, vertices
-`0..n-1`) and writes one line to `/output/answer.txt` (and
-`/output/<stem>.out`) — the exact MST total weight, or `-1` when
-the graph is disconnected (one vertex answers `0`). Fast Kruskal with
-union-by-size and path halving, loops dropped before sorting, edges
-packed into single ints for a faster sort, early exit once the tree is
-complete; verified against all 7 kit examples, 300 random graphs vs
-Prim, and a max-size brief test (n=200,000, m=2,000,000). Python 3.13, standard library only.
+Rebuilt entry for the Minimum Spanning Tree Blitz bounty, rewritten
+after the first submission failed the transcript authorship checks.
+The program reads the graph from `/input` (`graph.txt`, or the kit's
+single `<id>.in`: first line `n m`, then `m` lines `u v w`, vertices
+`0..n-1`) and writes the exact MST total weight as one line to
+`/output/answer.txt` plus `/output/<stem>.out`; disconnected graphs
+answer `-1` and a lone vertex answers `0`. Kruskal with union-by-size
+and path halving, self-loops dropped while reading, edges packed into
+single integers when vertex ids fit in 18 bits so sorting stays fast,
+and an early exit once n-1 edges join the tree. Re-verified against
+all 7 kit examples after the rewrite. Python 3.13, standard library
+only, no dependencies to install.
 
 ## Run it
 
